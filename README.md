@@ -1,6 +1,6 @@
 ------
 
-# Modeling and Scheduling Optimization 4 Multi-Stage Production System
+# Modeling and Scheduling Optimization for Multi-Stage Production System
 
     This is a course final project for 01HZPQW -
     Optimization and Simulation for Industrial Automation (OSIA)
@@ -29,7 +29,7 @@ The architecture is a three-stage serial-parallel hybrid pipeline:
 
 You can see more details here: 
 
-- **[Project Requirements](./Project_Requirement.pdf)**: Detailed functional and technical requirements for the system simulation.
+**[Project_Requirements.pdf](./Project_Requirement.pdf)**: Detailed functional and technical requirements for the system simulation.
 
 
 
@@ -63,8 +63,6 @@ In a continuous-flow with *Poisson arrivals*, the project explores the minimum h
 
 
 
-------
-
 ## 4. Technical Implementation
 
 - **Simulation Environment:** Matlab R2024b / Simulink (SimEvents).
@@ -81,4 +79,4 @@ In a continuous-flow with *Poisson arrivals*, the project explores the minimum h
 >
 > We are delighted to have achieved a perfect score of 5/5. 
 
-The report is as follows:  [Project_Report.pdf](./Project_Report.pdf).
+The report is as follows:  **[Project_Report.pdf](./Project_Report.pdf)**.
