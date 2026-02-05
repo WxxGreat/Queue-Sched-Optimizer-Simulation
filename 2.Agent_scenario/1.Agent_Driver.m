@@ -9,23 +9,15 @@ muG  = 5;         % GPU service rate (GPU1 and GPU2)
 KG = inf;         % GPU queue capacity
 KC = inf;         % CPU2 queue capacity
 
-%% Agent 1
-% sim_times = 10;
-% max_latency = zeros(1, sim_times);
-% for sim_times = 1:sim_times
-% out = sim('Agent1');
-% max_latency(sim_times) = max(out.simend.Time);
-% sim_times
-% end
-% avg_completion_time = mean(max_latency)
+N = 5;
 
+%% Agent 1 (Random Order)
 sim_counts = 200; 
 in(1:sim_counts) = Simulink.SimulationInput('Agent1');
 for i = 1:sim_counts
     in(i) = in(i).setModelParameter('FastRestart', 'on');
 end
 out = parsim(in, 'TransferBaseWorkspaceVariables', 'on');
-
 
 max_latency = zeros(1, sim_counts);
 for i = 1:sim_counts
@@ -43,9 +35,7 @@ ylabel('Time (seconds)');
 title('Agent Scenario: Optimization Results');
 grid on;
 
-%% Agent 2
-
-N = 7;
+%% Agent 2 (Optimized Scheduling with Linear Programming)
 
 sim_counts = 200; 
 in(1:sim_counts) = Simulink.SimulationInput('Agent2');
@@ -54,12 +44,10 @@ for i = 1:sim_counts
 end
 out = parsim(in, 'TransferBaseWorkspaceVariables', 'on');
 
-
 max_latency = zeros(1, sim_counts);
 for i = 1:sim_counts
     max_latency(i) = max(out(i).simend.Time) - min(out(i).simstart.Time);
 end
-
 avg_completion_time = mean(max_latency);
 
 fprintf('Avg finish time of %d times simulations: %f\n', sim_counts, avg_completion_time);
